@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | STACKLY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black">
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-reveal">
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="index.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">About
+                    Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <a href="Contact.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-center opacity-0 pointer-events-none">
+        <!-- Close Button -->
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Nav Links -->
+        <nav class="flex flex-col items-center gap-6 text-center">
+            <a href="index.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">HOME
+            </a>
+            <a href="About.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US
+            </a>
+            <a href="Services.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">SERVICES
+            </a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">BLOG
+            </a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT
+            </a>
+            <a href="Login.html"
+                class="mobile-nav-link text-4xl font-black text-lime-400 transition flex items-center justify-center gap-4">LOGIN
+            </a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD
+            </a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-12 flex gap-5">
+            <a href="#"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="#"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div id="scroll-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Content Section -->
+    <main class="pt-32 min-h-screen flex items-center justify-center py-20 px-6">
+        <div
+            class="max-w-md w-full bg-[#0b0b1a] border border-gray-800 rounded-[40px] p-10 md:p-12 relative overflow-hidden group">
+            <!-- Glow Effect -->
+            <div
+                class="absolute -top-24 -right-24 w-48 h-48 bg-lime-400/10 blur-[80px] group-hover:bg-lime-400/20 transition-all duration-700">
+            </div>
+
+            <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-[2px] bg-lime-400"></div>
+                    <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Secure Access</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-white mb-10 leading-tight">
+                    Welcome <span class="text-lime-400">Back.</span>
+                </h1>
+
+                <form class="space-y-8">
+                    <div class="relative group">
+                        <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2 block">Email
+                            Address</label>
+                        <input type="email" placeholder="name@company.com"
+                            class="w-full bg-transparent border-b border-gray-800 py-4 text-white focus:border-lime-400 outline-none transition-colors">
+                    </div>
+                    <div class="relative group">
+                        <label
+                            class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2 block">Password</label>
+                        <input type="password" placeholder="••••••••"
+                            class="w-full bg-transparent border-b border-gray-800 py-4 text-white focus:border-lime-400 outline-none transition-colors">
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" class="hidden peer">
+                            <div
+                                class="w-5 h-5 border border-gray-800 rounded flex items-center justify-center peer-checked:bg-lime-400 peer-checked:border-lime-400 transition-all">
+                                <i
+                                    class="fa-solid fa-check text-[10px] text-black opacity-0 peer-checked:opacity-100"></i>
+                            </div>
+                            <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Remember
+                                me</span>
+                        </label>
+                        <a href="#" class="text-xs text-lime-400 hover:text-white transition-colors">Forgot
+                            password?</a>
+                    </div>
+
+                    <button
+                        class="w-full bg-lime-400 text-black py-5 rounded-full font-black uppercase text-sm flex items-center justify-center gap-3 hover:shadow-[0_0_30px_rgba(207,255,4,0.4)] transition-all mt-10">
+                        Sign In <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                    </button>
+
+                    <p class="text-center text-xs text-gray-500 mt-10">
+                        Don't have an account? <a href="#"
+                            class="text-lime-400 font-bold hover:text-white transition-colors">Sign up</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-32 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">&copy; 2026 STACKLY Digital Agency. Built with Precision.
+                </p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="#" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="#" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initPremiumPolishes() {
+            // Stroke Heading Reveal
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            // Directional Content LTR
+            ScrollTrigger.batch(".anim-content-ltr", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Directional Image RTL
+            ScrollTrigger.batch(".anim-image-rtl", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Counter Animation
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        let count = { val: 0 };
+                        gsap.to(count, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.floor(count.val).toString().padStart(2, '0') + suffix;
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // Initialize after DOM is ready
+        window.addEventListener('load', initPremiumPolishes);
+    </script>
+</body>
+
+</html>

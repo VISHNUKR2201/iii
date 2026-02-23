@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | STACKLY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black">
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-reveal">
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="index.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">About
+                    Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html" class="nav-link text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <a href="Contact.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-center opacity-0 pointer-events-none">
+        <!-- Close Button -->
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Nav Links -->
+        <nav class="flex flex-col items-center gap-6 text-center">
+            <a href="index.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">HOME
+            </a>
+            <a href="About.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US
+            </a>
+            <a href="Services.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">SERVICES
+            </a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">BLOG
+            </a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT
+            </a>
+            <a href="Login.html"
+                class="mobile-nav-link text-4xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">LOGIN
+            </a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-4xl font-black text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD
+            </a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-12 flex gap-5">
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div id="scroll-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Content Section -->
+    <main class="pt-32 min-h-screen px-6 md:px-24">
+        <!-- Dashboard Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16">
+            <div>
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-[2px] bg-lime-400"></div>
+                    <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Welcome Back</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight">
+                    Hello, <span class="text-lime-400">STACKLY</span>
+                </h1>
+            </div>
+            <div class="flex gap-4">
+                <a href="404home.html"
+                    class="bg-[#111] text-white px-6 py-4 rounded-2xl border border-gray-800 hover:border-lime-400 transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-gear text-lime-400"></i> Settings
+                </a>
+                <a href="404home.html"
+                    class="bg-lime-400 text-black px-8 py-4 rounded-2xl font-bold hover:shadow-[0_0_20px_rgba(207,255,4,0.4)] transition-all flex items-center gap-3">
+                    <i class="fa-solid fa-plus"></i> New Project
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div
+                class="stat-card bg-[#0b0b1a] border border-gray-800 p-8 rounded-[40px] group hover:border-lime-400 transition-colors">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-lime-400/10 flex items-center justify-center">
+                        <i class="fa-solid fa-rocket text-lime-400"></i>
+                    </div>
+                    <span class="text-lime-400 text-xs font-bold">+12%</span>
+                </div>
+                <h3 class="text-gray-400 text-sm font-bold uppercase tracking-widest mb-2">Active Projects</h3>
+                <div class="text-4xl text-white font-black">24</div>
+            </div>
+            <div
+                class="stat-card bg-[#0b0b1a] border border-gray-800 p-8 rounded-[40px] group hover:border-lime-400 transition-colors">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-lime-400/10 flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-lime-400"></i>
+                    </div>
+                    <span class="text-lime-400 text-xs font-bold">+45%</span>
+                </div>
+                <h3 class="text-gray-400 text-sm font-bold uppercase tracking-widest mb-2">Total Impressions</h3>
+                <div class="text-4xl text-white font-black">1.2M</div>
+            </div>
+            <div
+                class="stat-card bg-[#0b0b1a] border border-gray-800 p-8 rounded-[40px] group hover:border-lime-400 transition-colors">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-lime-400/10 flex items-center justify-center">
+                        <i class="fa-solid fa-clock text-lime-400"></i>
+                    </div>
+                    <span class="text-gray-500 text-xs font-bold">Stable</span>
+                </div>
+                <h3 class="text-gray-400 text-sm font-bold uppercase tracking-widest mb-2">Avg. Completion Time</h3>
+                <div class="text-4xl text-white font-black">4d</div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="bg-[#0b0b1a] border border-gray-800 rounded-[40px] p-8 md:p-12 mb-24 overflow-hidden">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-2xl font-bold text-white">Recent Activities</h2>
+                <a href="#"
+                    class="text-lime-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-colors">View
+                    All</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr
+                            class="text-gray-500 text-[10px] font-black uppercase tracking-[0.2em] border-b border-gray-900">
+                            <th class="pb-6">Project Name</th>
+                            <th class="pb-6 text-center">Deadline</th>
+                            <th class="pb-6 text-center">Status</th>
+                            <th class="pb-6 text-right">Team</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-white text-sm">
+                        <tr class="border-b border-gray-900 group">
+                            <td class="py-8 font-bold">Inotek Website Redesign</td>
+                            <td class="py-8 text-center text-gray-400">Oct 24, 2026</td>
+                            <td class="py-8 text-center">
+                                <span class="bg-lime-400/10 text-lime-400 px-4 py-2 rounded-full text-xs font-bold">In
+                                    Progress</span>
+                            </td>
+                            <td class="py-8 text-right">
+                                <div class="flex justify-end -space-x-3">
+                                    <div class="w-8 h-8 rounded-full border-2 border-[#111] bg-gray-500"></div>
+                                    <div class="w-8 h-8 rounded-full border-2 border-[#111] bg-gray-600"></div>
+                                    <div class="w-8 h-8 rounded-full border-2 border-[#111] bg-gray-700"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-900 group">
+                            <td class="py-8 font-bold">AI Analytics Dashboard</td>
+                            <td class="py-8 text-center text-gray-400">Nov 12, 2026</td>
+                            <td class="py-8 text-center">
+                                <span
+                                    class="bg-blue-400/10 text-blue-400 px-4 py-2 rounded-full text-xs font-bold">Review</span>
+                            </td>
+                            <td class="py-8 text-right">
+                                <div class="flex justify-end -space-x-3">
+                                    <div class="w-8 h-8 rounded-full border-2 border-[#111] bg-gray-500"></div>
+                                    <div class="w-8 h-8 rounded-full border-2 border-[#111] bg-gray-600"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="group">
+                            <td class="py-8 font-bold">Cloud Infrastructure Migration</td>
+                            <td class="py-8 text-center text-gray-400">Dec 01, 2026</td>
+                            <td class="py-8 text-center">
+                                <span
+                                    class="bg-purple-400/10 text-purple-400 px-4 py-2 rounded-full text-xs font-bold">Startup</span>
+                            </td>
+                            <td class="py-8 text-right">
+                                <div class="flex justify-end -space-x-3">
+                                    <div class="w-8 h-8 rounded-full border-2 border-[#111] bg-gray-500"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-32 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">&copy; 2026 STACKLY Digital Agency. Built with Precision.
+                </p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="#" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="#" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initPremiumPolishes() {
+            // Stroke Heading Reveal
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            // Directional Content LTR
+            ScrollTrigger.batch(".anim-content-ltr", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Directional Image RTL
+            ScrollTrigger.batch(".anim-image-rtl", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Counter Animation
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        let count = { val: 0 };
+                        gsap.to(count, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.floor(count.val).toString().padStart(2, '0') + suffix;
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // Initialize after DOM is ready
+        window.addEventListener('load', initPremiumPolishes);
+    </script>
+</body>
+
+</html>
